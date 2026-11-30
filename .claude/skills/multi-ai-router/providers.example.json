@@ -1,0 +1,58 @@
+{
+  "_README": [
+    "Copy to ~/.config/multi-ai-router/providers.json and edit.",
+    "Set \"enabled\": true only for providers where you have an API key exported in the env var named by api_key_env.",
+    "Replace every FILL_IN_MODEL_ID with a model ID currently listed in that provider's docs (IDs change often; I did not guess them).",
+    "quality is YOUR 1-5 judgement of that model's coding ability (5 = best you have, 1 = fine for trivial work). Adjust it from experience.",
+    "daily_request_cap is optional: a local self-imposed cap so you stop before the provider's real free-tier limit. Check the provider's current limits yourself."
+  ],
+  "timeout_seconds": 120,
+  "providers": {
+    "gemini": {
+      "enabled": false,
+      "type": "openai",
+      "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+      "api_key_env": "GEMINI_API_KEY",
+      "models": [
+        {"id": "FILL_IN_MODEL_ID", "quality": 4, "daily_request_cap": 200},
+        {"id": "FILL_IN_MODEL_ID_SMALL", "quality": 2}
+      ]
+    },
+    "groq": {
+      "enabled": false,
+      "type": "openai",
+      "base_url": "https://api.groq.com/openai/v1",
+      "api_key_env": "GROQ_API_KEY",
+      "models": [
+        {"id": "FILL_IN_MODEL_ID", "quality": 3}
+      ]
+    },
+    "openrouter": {
+      "enabled": false,
+      "type": "openai",
+      "base_url": "https://openrouter.ai/api/v1",
+      "api_key_env": "OPENROUTER_API_KEY",
+      "models": [
+        {"id": "FILL_IN_MODEL_ID", "quality": 4}
+      ]
+    },
+    "mistral": {
+      "enabled": false,
+      "type": "openai",
+      "base_url": "https://api.mistral.ai/v1",
+      "api_key_env": "MISTRAL_API_KEY",
+      "models": [
+        {"id": "FILL_IN_MODEL_ID", "quality": 3}
+      ]
+    },
+    "some-cli-tool": {
+      "enabled": false,
+      "type": "cli",
+      "_note": "For tools you are logged into on your own machine. {prompt} is replaced by the text; omit it to pass the prompt on stdin. Check that tool's own docs for its non-interactive flag.",
+      "command": ["YOUR-CLI", "FLAG-FOR-NON-INTERACTIVE", "{prompt}"],
+      "models": [
+        {"id": "default", "quality": 4}
+      ]
+    }
+  }
+}

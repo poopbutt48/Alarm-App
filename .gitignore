@@ -1,3 +1,4 @@
 build/
 .gradle/
 local.properties
+.claude/skills/multi-ai-router/providers.json
